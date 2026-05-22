@@ -1,0 +1,117 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+
+<div class="uk-card uk-card-default uk-card-body uk-margin-medium">
+    <div class="uk-grid-small uk-flex-middle" uk-grid>
+        <div class="uk-width-auto">
+            {% if pet.photo %}
+                <img src="{{ pet.photo.url }}" alt="{{ pet.nickname }}" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;">
+            {% else %}
+                <div style="width: 120px; height: 120px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; color: #94a3b8;"></div>
+            {% endif %}
+        </div>
+        <div class="uk-width-expand">
+            <h2 class="uk-card-title">{{ pet.nickname }}</h2>
+            <div class="uk-grid-small uk-child-width-1-2@s" uk-grid>
+                <div><span uk-icon="icon: tag; ratio: 0.8"></span> {{ pet.breed }}</div>
+                <div><span uk-icon="icon: album; ratio: 0.8"></span> {{ pet.color }}</div>
+                <div><span uk-icon="icon: user; ratio: 0.8"></span> {{ pet.owner.name }}</div>
+                <div><span uk-icon="icon: receiver; ratio: 0.8"></span> {{ pet.owner.number }}</div>
+                <div><span uk-icon="icon: location; ratio: 0.8"></span> {{ pet.owner.address|default:"не указан" }}</div>
+                <div><span uk-icon="icon: doctor; ratio: 0.8"></span> Ветеринар: {{ pet.veterinarian.name|default:"не назначен" }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="uk-card uk-card-default uk-card-body">
+    <ul class="uk-subnav uk-subnav-pill" uk-switcher>
+        <li><a href="#">Хронология</a></li>
+        <li><a href="#">Диагнозы</a></li>
+        <li><a href="#">Лечение</a></li>
+        <li><a href="#">Вакцинации</a></li>
+    </ul>
+
+    <ul class="uk-switcher uk-margin">
+        
+    
+        <li>
+            {% if appointments %}
+                {% for app in appointments %}
+                <div class="uk-card uk-card-default uk-card-small uk-margin-bottom" style="border-left: 4px solid #14b8a6;">
+                    <div class="uk-card-header">
+                        <div class="uk-grid-small uk-flex-middle" uk-grid>
+                            <div class="uk-width-expand">
+                                <h4 class="uk-margin-remove-bottom">{{ app.date }} — Прием {{ app.number }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="uk-card-body">
+                        {% if app.description %}
+                            <p><strong>Жалобы:</strong> {{ app.description }}</p>
+                        {% endif %}
+                        {% if app.diagnoses.all %}
+                            <p><strong>Диагнозы:</strong> {% for d in app.diagnoses.all %}{{ d.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                        {% endif %}
+                        {% if app.treatments.all %}
+                            <p><strong>Лечение:</strong> {% for t in app.treatments.all %}{{ t.medication }} ({{ t.dosage }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                        {% endif %}
+                        {% if app.vaccinations.all %}
+                            <p><strong>Вакцинации:</strong> {% for v in app.vaccinations.all %}{{ v.number }} (серия {{ v.series }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="uk-text-muted">Нет записей о приемах</p>
+            {% endif %}
+        </li>
+        
+    
+        <li>
+            {% if diagnoses %}
+                <ul class="uk-list uk-list-divider">
+                    {% for d in diagnoses %}
+                    <li><strong>{{ d.name }}</strong><br><span class="uk-text-meta">{{ d.descriptions }}</span></li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="uk-text-muted">Нет диагнозов</p>
+            {% endif %}
+        </li>
+
+        <li>
+            {% if treatments %}
+                <ul class="uk-list uk-list-divider">
+                    {% for t in treatments %}
+                    <li><strong>{{ t.medication }}</strong><br><span class="uk-text-meta">Дозировка: {{ t.dosage }} · Длительность: {{ t.duration }}</span></li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="uk-text-muted">Нет назначений</p>
+            {% endif %}
+        </li>
+        
+
+        <li>
+            {% if vaccinations %}
+                <ul class="uk-list uk-list-divider">
+                    {% for v in vaccinations %}
+                    <li><strong>{{ v.number }}</strong><br><span class="uk-text-meta">Серия: {{ v.series }}</span></li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="uk-text-muted">Нет вакцинаций</p>
+            {% endif %}
+        </li>
+    </ul>
+    <div class="uk-margin-top uk-text-left">
+    <a href="/" class="uk-button uk-button-default uk-margin-small-rigth">На главную</a>
+    <a href="/pet/{{ pet.id }}/edit/" class="uk-button uk-button-primary uk-margin-small-rigth">Редактировать</a>
+    <a href="/pet/{{ pet.id }}/delete/" class="uk-button uk-button-danger uk-margin-small-rigth">Удалить</a>
+    </div>
+
+{% endblock %}

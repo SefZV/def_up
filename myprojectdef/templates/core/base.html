@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ВетУчет — система учета питомцев</title>
+    
+   
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.13/dist/css/uikit.min.css" />
+    
+    <style>
+        .uk-button-primary {
+            background-color: #14b8a6 !important;
+            border-color: #14b8a6 !important;
+        }
+        .uk-button-primary:hover {
+            background-color: #0d9488 !important;
+        }
+        .uk-subnav-pill > .uk-active > a {
+            background-color: #14b8a6 !important;
+        }
+        .uk-card-default {
+            border-radius: 16px;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #14b8a6;
+        }
+        .pet-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .pet-photo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #94a3b8;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .reminder-banner {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .btn-danger{
+            background: #c0392b;
+        }
+        .btn-danger:hover{
+            background: #a93226;
+        }
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.13/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.13/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+
+<div class="uk-container uk-container-large uk-margin-top">
+    
+  
+    <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-bottom">
+        <div>
+            <span class="logo-text">ВетУчет</span>
+            <span class="uk-text-meta uk-margin-small-left">система учета питомцев</span>
+        </div>
+        
+        <div>
+            <form method="get" class="uk-search uk-search-default" style="display: flex; gap: 10px; align-items: center;">
+                <input type="text" name="q" class="uk-search-input" 
+                       placeholder="Поиск по кличке или фамилии" 
+                       value="{{ query }}" 
+                       style="width: 280px; border-radius: 30px; padding: 10px 20px; border: 1px solid #e2e8f0;">
+                <input type="hidden" name="tab" value="{{ tab }}">
+                <button class="uk-button uk-button-primary" style="border-radius: 30px; padding: 8px 24px;">
+                    Найти
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <hr class="uk-divider-icon">
+</div>
+
+<div class="uk-container uk-container-large uk-margin-top uk-margin-bottom">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
